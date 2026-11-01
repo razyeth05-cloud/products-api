@@ -22,16 +22,16 @@ public class ProductController {
         return productService.getProductById(id).orElse(null);
     }
 
-
-// POST /products returns only the parent class fields (id, name, price)
-// because the controller accepts a Product object, so Jackson deserialises the
-// request into Product rather than DigitalProduct. The subclass-specific fields
-// (downloadUrl and fileSizeMB) are therefore not retained.
-    @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
-        return productService.addProduct(product);
+    @GetMapping("/products/summaries")
+    public List<String> getAllSummaries() {
+        return productService.getAllSummaries();
     }
 
+    @PostMapping("/products")
+    public Product addProduct(@RequestBody DigitalProduct product) {
+        return productService.addProduct(product);
+    }
+    // Temporary: Product is abstract, so Jackson can't build it from JSON; use DigitalProduct
 
 
     @GetMapping("/products/search")

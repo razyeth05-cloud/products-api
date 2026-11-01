@@ -5,7 +5,8 @@ package uk.ac.westminster.products_api;
 // A ShoppingCart is not a Product because it contains products rather than being a type of product.
 
 
-public class PhysicalProduct extends Product{
+public class PhysicalProduct extends Product implements Discountable{
+    private double discountedPrice;
     private double weightKg;
     private String dimensions;
 
@@ -23,5 +24,25 @@ public class PhysicalProduct extends Product{
 
     public String getDimensions(){
         return dimensions;
+    }
+
+    @Override
+    public String getSummary() {
+        return "Physical: " + getName()
+                + " | Weight: " + getWeightKg() + " kg";
+    }
+
+ //   The @Override annotation helps the compiler catch mistakes such as typos or incorrect method signatures,
+    //   ensuring that the method correctly overrides one inherited from the parent class.
+
+    @Override
+    public void applyDiscount(double rate) {
+        double capped = Math.min(rate, 0.20);
+        discountedPrice = getPrice() * (1 - capped);
+    }
+
+    @Override
+    public double getDiscountedPrice() {
+        return discountedPrice;
     }
 }
