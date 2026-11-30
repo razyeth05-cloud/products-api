@@ -1,11 +1,13 @@
-package uk.ac.westminster.products_api;
+package uk.ac.westminster.products_api.model;
 
 
 // A PhysicalProduct IS-A Product because it represents a product with additional physical properties.
 // A ShoppingCart is not a Product because it contains products rather than being a type of product.
 
 
-public class PhysicalProduct extends Product implements Discountable{
+import uk.ac.westminster.products_api.interfaces.Discountable;
+
+public class PhysicalProduct extends Product implements Discountable {
     private double discountedPrice;
     private double weightKg;
     private String dimensions;

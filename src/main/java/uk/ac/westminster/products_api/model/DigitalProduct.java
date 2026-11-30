@@ -1,6 +1,8 @@
-package uk.ac.westminster.products_api;
+package uk.ac.westminster.products_api.model;
 
-public class DigitalProduct extends Product implements Discountable{
+import uk.ac.westminster.products_api.interfaces.Discountable;
+
+public class DigitalProduct extends Product implements Discountable {
     private double discountedPrice;
     private String downloadUrl;
     private double fileSizeMB;
